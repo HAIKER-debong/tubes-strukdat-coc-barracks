@@ -253,6 +253,30 @@ void advanceTime(TrainingQueue &Q, ArmyCamp &camp, int detik) {
     }
 }
 
+void syncRealtimeTraining(TrainingQueue &Q, ArmyCamp &camp, time_t &lastUpdate) {
+    time_t now = time(NULL);
+    int elapsed = (int)difftime(now, lastUpdate);
+    lastUpdate = now;
+
+    if (elapsed <= 0 || isQueueEmpty(Q)) {
+        return;
+    }
+
+    int sisaDetik = elapsed;
+    while (sisaDetik > 0 && !isQueueEmpty(Q)) {
+        if (sisaDetik >= Q.head->sisaWaktu) {
+            sisaDetik -= Q.head->sisaWaktu;
+            ElmQueue selesai;
+            dequeueTroop(Q, selesai);
+            addTroopToCamp(camp, selesai.namaTroop, selesai.housingSpace);
+            cout << ">> [REAL-TIME] " << selesai.namaTroop << " selesai dilatih dan masuk Army Camp!" << endl;
+        } else {
+            Q.head->sisaWaktu -= sisaDetik;
+            sisaDetik = 0;
+        }
+    }
+}
+
 void upgradeBarracks(addressTree root, int &levelBarracks, int &elixir) {
     if (levelBarracks >= 5) {
         cout << ">> Barracks sudah berada di level maksimal (Lv.5)." << endl;

@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <string>
+#include <ctime>
 using namespace std;
 
 struct TroopInfo {
@@ -73,6 +74,7 @@ void displayArmyCamp(ArmyCamp camp);
 void seedInitialTroops(addressTree &root);
 void trainTroop(TrainingQueue &Q, addressTree root, int &elixir, ArmyCamp camp, int idTroop);
 void advanceTime(TrainingQueue &Q, ArmyCamp &camp, int detik);
+void syncRealtimeTraining(TrainingQueue &Q, ArmyCamp &camp, time_t &lastUpdate);
 void upgradeBarracks(addressTree root, int &levelBarracks, int &elixir);
 void cancelLastTraining(TrainingQueue &Q, int &elixir);
 
